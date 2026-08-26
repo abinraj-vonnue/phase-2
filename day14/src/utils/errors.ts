@@ -19,7 +19,7 @@ export class ConflictError extends AppError {
 }
 
 export class UnauthorizedError extends AppError {
-    constructor(message: string) {
+    constructor(message = "Unauthorized") {
         super(401, "UNAUTHORIZED", message);
     }
 }
