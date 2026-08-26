@@ -34,7 +34,7 @@ export class AuthService {
             token: signToken({
                 account_id: user.user_id,
                 account_type: "USER",
-                role: "AGENT",
+                role: user.role,
             }),
         };
     }
@@ -55,7 +55,7 @@ export class AuthService {
             token: signToken({
                 account_id: user.user_id,
                 account_type: "USER",
-                role: "AGENT",
+                role: user.role,
             }),
         };
     }
