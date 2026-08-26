@@ -1,12 +1,17 @@
 generator client {
-  provider = "prisma-client"
-  output   = "../generated/prisma"
-  moduleFormat = "cjs"
-  importFileExtension = "ts"
+  provider = "prisma-client-js"
+  output = "../generated/prisma"
+
 }
 
 datasource db {
   provider = "postgresql"
+  url = env("DATABASE_URL")
+}
+
+enum Role{
+  ADMIN
+  AGENT
 }
 
 model assignments {
@@ -41,6 +46,8 @@ model customers {
   customer_id Int        @id @default(autoincrement())
   name        String     @db.VarChar(50)
   email       String     @unique @db.VarChar(100)
+  passwordHash String
+
   comments    comments[]
   tickets     tickets[]
 }
@@ -81,6 +88,9 @@ model users {
   user_id        Int              @id @default(autoincrement())
   name           String           @db.VarChar(50)
   email          String           @unique @db.VarChar(100)
+  passwordHash   String
+  role           Role @default(AGENT)
+
   assignments    assignments[]
   comments       comments[]
   status_history status_history[]
