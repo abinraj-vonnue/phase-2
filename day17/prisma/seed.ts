@@ -121,8 +121,8 @@ async function main() {
         data: {
             title: "Unable to reset password",
             description: "Password reset emails are not arriving.",
-            status: "open",
-            priority: "high",
+            status: "OPEN",
+            priority: "HIGH",
             customer_id: customerByEmail.get("alice@example.com")!.customer_id,
             category_id: categoryByName.get("Technical Support")!.category_id,
         },
@@ -132,8 +132,8 @@ async function main() {
         data: {
             title: "Payment charged twice",
             description: "Customer was charged twice during checkout.",
-            status: "in_progress",
-            priority: "high",
+            status: "IN_PROGRESS",
+            priority: "HIGH",
             customer_id: customerByEmail.get("bob@example.com")!.customer_id,
             category_id: categoryByName.get("Billing")!.category_id,
         },

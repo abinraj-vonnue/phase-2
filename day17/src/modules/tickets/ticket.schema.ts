@@ -1,5 +1,5 @@
 import { z } from "zod";
-
+import { TicketPriority, TicketStatus } from "../../../generated/prisma";
 export const ticketIdParamSchema = z.object({
     id: z.coerce.number().int().positive(),
 });
@@ -14,15 +14,15 @@ export const paginationQuerySchema = z.object({
 export const createTicketSchema = z.object({
     title: z.string().trim().min(3).max(120),
     description: z.string().trim().min(10).max(5000),
-    status: z.string(),
-    priority: z.string(),
+    status: z.nativeEnum(TicketStatus),
+    priority: z.nativeEnum(TicketPriority),
     customer_id: z.number().int().positive(),
     category_id: z.number().int().positive(),
 });
 
 export const listTicketsQuerySchema = paginationQuerySchema.extend({
-    status: z.string().optional(),
-    priority: z.string().optional(),
+    status: z.nativeEnum(TicketStatus),
+    priority: z.nativeEnum(TicketPriority),
     assigneeId: z.coerce.number().int().positive().optional(),
     search: z.string().optional(),
     sortField: z
@@ -35,8 +35,8 @@ export const updateTicketSchema = z
     .object({
         title: z.string().trim().min(3).max(120).optional(),
         description: z.string().trim().min(10).max(5000).optional(),
-        status: z.string().optional(),
-        priority: z.string().optional(),
+        status: z.nativeEnum(TicketStatus).optional(),
+        priority: z.nativeEnum(TicketPriority).optional(),
         category_id: z.number().int().positive(),
     })
     .refine((value) => Object.keys(value).length > 0, {

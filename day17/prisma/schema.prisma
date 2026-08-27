@@ -13,6 +13,17 @@ enum Role{
   ADMIN
   AGENT
 }
+enum TicketStatus{
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+}
+enum TicketPriority{
+  LOW
+  MEDIUM
+  HIGH
+}
 
 model assignments {
   id        Int     @id @default(autoincrement())
@@ -69,8 +80,8 @@ model tickets {
   ticket_id      Int              @id @default(autoincrement())
   title          String           @db.VarChar(50)
   description    String?
-  status         String           @db.VarChar(20)
-  priority       String           @db.VarChar(20)
+  status         TicketStatus           
+  priority       TicketPriority
   customer_id    Int
   category_id    Int
   created_at     DateTime?        @default(now()) @db.Timestamp(6)
