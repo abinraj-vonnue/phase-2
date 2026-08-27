@@ -7,12 +7,20 @@ import { prisma } from "./db/prisma";
 import { authRoutes } from "./modules/auth/auth.routes";
 import { userRoutes } from "./modules/users/user.routes";
 import { customerRoutes } from "./modules/customers/customer.routes";
+import { requestId } from "./middleware/request-id.middleware";
 
 const app: Express = express();
 
+app.use(requestId);
 app.use(cors());
 app.use(helmet());
-app.use(morgan("dev"));
+morgan.token(
+    "request-id",
+    (_req: Request, res: Response) => res.locals.requestId
+);
+app.use(
+    morgan(":method :url :status :response-time ms [request-id=:request-id]")
+);
 app.use(express.json({ limit: "100kb" }));
 app.set("json spaces", 2);
 
