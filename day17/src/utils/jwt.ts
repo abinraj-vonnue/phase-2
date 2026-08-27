@@ -1,6 +1,6 @@
 import jwt from "jsonwebtoken";
 import { env } from "../config/env.js";
-import { Role } from "../../generated/prisma";
+import { Role } from "../../generated/prisma/index.js";
 import { AccountType, AuthUser } from "../types/auth.js";
 
 type AuthPayload = {
