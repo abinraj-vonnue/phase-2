@@ -8,6 +8,9 @@ import { authRoutes } from "./modules/auth/auth.routes";
 import { userRoutes } from "./modules/users/user.routes";
 import { customerRoutes } from "./modules/customers/customer.routes";
 import { requestId } from "./middleware/request-id.middleware";
+import swaggerUi from "swagger-ui-express";
+import { swaggerSpec } from "./config/swagger";
+import { errorHandler, notFoundHandler } from "./middleware/error.middleware";
 
 const app: Express = express();
 
@@ -35,10 +38,12 @@ app.get("/health", async (_request, response, next) => {
         next(error);
     }
 });
-
+app.use("/api/docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 app.use("/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/customers", customerRoutes);
 app.use("/api/tickets", ticketRoutes);
 
+app.use(notFoundHandler);
+app.use(errorHandler);
 export default app;
