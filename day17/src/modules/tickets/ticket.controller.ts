@@ -5,6 +5,7 @@ import type {
     ListTicketQuery,
     UpdateTicketInput,
 } from "./ticket.schema.js";
+import { authUser } from "../../utils/permission.js";
 
 const ticketService = new TicketService();
 
@@ -18,8 +19,10 @@ export class TicketController {
     }
 
     async getById(request: Request, response: Response) {
+        const user = authUser(request);
         const ticket = await ticketService.getTicketById(
-            Number(request.params.id)
+            Number(request.params.id),
+            user
         );
 
         response.json({ data: ticket });
@@ -27,7 +30,8 @@ export class TicketController {
 
     async create(request: Request, response: Response) {
         const ticket = await ticketService.createTicket(
-            request.body as CreateTicketInput
+            request.body as CreateTicketInput,
+            authUser(request)
         );
 
         response.status(201).json({ data: ticket });
@@ -51,10 +55,11 @@ export class TicketController {
     }
 
     async assign(request: Request, response: Response) {
-        console.log(request.body.assignee_id);
+        const user = authUser(request);
         const ticket = await ticketService.assignTicket(
             Number(request.params.id),
-            Number(request.body.assignee_id)
+            Number(request.body.assignee_id),
+            user
         );
 
         response.json({ data: ticket });

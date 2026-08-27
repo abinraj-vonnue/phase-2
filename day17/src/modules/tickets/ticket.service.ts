@@ -1,5 +1,7 @@
 import { Prisma } from "../../../generated/prisma/client.js";
-import { NotFoundError } from "../../utils/errors.js";
+import type { AuthUser } from "../../types/auth.js";
+import { ForbiddenError, NotFoundError } from "../../utils/errors.js";
+import { canAssignTicket, canViewTicket } from "../../utils/permission.js";
 import { TicketRepository } from "./ticket.repository.js";
 import type {
     CreateTicketInput,
@@ -10,13 +12,15 @@ import type {
 const repository = new TicketRepository();
 
 export class TicketService {
-    async getTicketById(ticketId: number) {
+    async getTicketById(ticketId: number, user: AuthUser) {
         const ticket = await repository.findById(ticketId);
 
         if (!ticket) {
             throw new NotFoundError("TICKET_NOT_FOUND", "Ticket not found");
         }
-
+        if (!canViewTicket(user, ticket)) {
+            throw new ForbiddenError("You are not allowed to view this ticket");
+        }
         return ticket;
     }
 
@@ -34,12 +38,22 @@ export class TicketService {
         };
     }
 
-    async createTicket(input: CreateTicketInput) {
-        return repository.create(input);
+    async createTicket(input: CreateTicketInput, user: AuthUser) {
+        return repository.create({
+            ...input,
+            customer_id:
+                user.account_type === "CUSTOMER"
+                    ? user.account_id
+                    : input.customer_id,
+        });
     }
 
     async updateTicket(ticketId: number, input: UpdateTicketInput) {
-        await this.getTicketById(ticketId);
+        const ticket = await repository.findById(ticketId);
+        if (!ticket) {
+            throw new NotFoundError("TICKET_NOT_FOUND", "Ticket not found");
+        }
+
         const updateData: Prisma.ticketsUncheckedUpdateInput = {};
         if (input.title !== undefined) {
             updateData.title = input.title;
@@ -64,13 +78,25 @@ export class TicketService {
     }
 
     async deleteTicket(ticketId: number) {
-        const ticket = await this.getTicketById(ticketId);
+        const ticket = await repository.findById(ticketId);
+        if (!ticket) {
+            throw new NotFoundError("TICKET_NOT_FOUND", "Ticket not found");
+        }
 
         return repository.delete(ticket.ticket_id);
     }
 
-    async assignTicket(ticketId: number, userId: number) {
-        await this.getTicketById(ticketId);
+    async assignTicket(ticketId: number, userId: number, user: AuthUser) {
+        const ticket = await repository.findById(ticketId);
+        if (!ticket) {
+            throw new NotFoundError("TICKET_NOT_FOUND", "Ticket not found");
+        }
+
+        if (!canAssignTicket(user, userId)) {
+            throw new ForbiddenError(
+                "You are not allowed to assign this ticket"
+            );
+        }
 
         return repository.assign(ticketId, userId);
     }
