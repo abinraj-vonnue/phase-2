@@ -1,20 +1,19 @@
 import type { ReactNode } from "react";
 import { Header } from "./Header";
 import { Sidebar } from "./Sidebar";
+import "./AppShell.css";
 
 interface AppshellProps {
     children: ReactNode;
 }
 export function AppShell({ children }: AppshellProps) {
     return (
-        <>
-            <div>
-                <Header title="Dashboard"></Header>
-            </div>
-            <div>
+        <div className="app-shell">
+            <Header title="Dashboard"></Header>
+            <div className="app-shell__body">
                 <Sidebar />
-                <main>{children}</main>
+                <main className="app-shell__main">{children}</main>
             </div>
-        </>
+        </div>
     );
 }

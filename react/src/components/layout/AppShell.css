@@ -1,0 +1,13 @@
+.app-shell {
+    min-height: 100vh;
+    background: #080808;
+}
+.app-shell__body {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    min-height: calc(100vh - 64px);
+}
+.app-shell__main {
+    min-width: 0;
+    padding: 32px;
+}

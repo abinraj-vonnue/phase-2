@@ -1,14 +1,17 @@
+import "./Sidebar.css";
+const navigationItems = ["Projects", "Issues"];
 export function Sidebar() {
     return (
-        <aside aria-label="Main Navigation">
-            <nav>
+        <aside className="sidebar" aria-label="Main Navigation">
+            <nav className="sidebar__nav">
                 <ul>
-                    <li>
-                        <a href="#">Projects</a>
-                    </li>
-                    <li>
-                        <a href="#">Issues</a>
-                    </li>
+                    {navigationItems.map((item) => (
+                        <li key={item}>
+                            <a className="sidebar__link" href="#">
+                                {item}
+                            </a>
+                        </li>
+                    ))}
                 </ul>
             </nav>
         </aside>
