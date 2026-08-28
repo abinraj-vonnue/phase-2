@@ -15,14 +15,16 @@
 }
 .badge--success,
 .badge--completed,
-.badge--status {
+.badge--status,
+.badge--low {
     color: #28a745 !important;
     background: rgba(72, 187, 120, 0.08);
 }
 
 .badge--warning,
 .badge--planning,
-.badge--type {
+.badge--type,
+.badge--medium {
     color: #e49c1f !important;
     background: rgba(237, 137, 54, 0.08);
 }
@@ -30,4 +32,11 @@
 .badge--component {
     color: rgba(73, 219, 255, 0.849) !important;
     background-color: rgba(19, 75, 197, 0.08);
+}
+
+.badge--high {
+    color: rgba(255, 243, 73, 0.849) !important;
+}
+.badge--urgent {
+    color: rgba(255, 94, 73, 0.849) !important;
 }

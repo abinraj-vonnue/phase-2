@@ -1,3 +1,5 @@
+export type IssuePriority = "low" | "medium" | "high" | "urgent";
+
 export interface Issue {
     id: string;
     projectId: string;
@@ -5,8 +7,10 @@ export interface Issue {
     description: string;
     issuer: string;
     opened_on: Date;
+    due_on: Date;
     closed_on?: Date;
     state: "open" | "closed";
+    priority: IssuePriority;
     tags?: Tag[];
 }
 

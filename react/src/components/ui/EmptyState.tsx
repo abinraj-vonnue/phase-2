@@ -1,3 +1,4 @@
+import "./EmptyState.css";
 interface EmptyStateProps {
     title: string;
     description?: string;
