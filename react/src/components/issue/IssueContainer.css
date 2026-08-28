@@ -1,0 +1,13 @@
+.issue-container {
+    display: flex;
+    flex-direction: column;
+    margin-top: 16px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.issue-panel {
+    height: 64px;
+    background: rgba(255, 255, 255, 0.05);
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+}

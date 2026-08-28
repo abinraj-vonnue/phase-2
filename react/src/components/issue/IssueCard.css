@@ -1,0 +1,46 @@
+.issue-card {
+    display: flex;
+    padding: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    align-items: flex-start;
+    /* border-radius: 12px; */
+}
+.issue-card:first-child {
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+}
+.issue-card:last-child {
+    border-bottom-left-radius: 16px;
+    border-bottom-right-radius: 16px;
+}
+.issue-card:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+.issue-main {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.issue-head {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.issue-tail {
+    display: flex;
+    gap: 20px;
+    color: grey;
+}
+.issuer {
+    color: rgb(65, 77, 110);
+}
+.issue-state {
+    margin-top: 10px;
+    margin-right: 10px;
+}
+.issue-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}

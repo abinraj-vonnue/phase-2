@@ -1,0 +1,23 @@
+.issue-panel {
+    display: flex;
+    align-items: center;
+    padding: 6px 16px;
+}
+.issue-panel .issue-state {
+    display: flex;
+    gap: 10px;
+}
+.issue-state button span {
+    background: rgba(255, 255, 255, 0.19);
+    border-radius: 999px;
+    padding: 3px 6px;
+}
+.issue-state button {
+    background-color: transparent;
+    padding: 12px;
+    border-radius: 999px;
+    color: white;
+}
+.issue-state button:hover {
+    background-color: rgba(255, 255, 255, 0.09);
+}

@@ -1,0 +1,48 @@
+.project-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 480px;
+    width: 480px;
+    height: 200px;
+    border: 3px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 3px 3px 1px rgba(255, 255, 255, 0.05);
+    padding: 12px 20px;
+    border-radius: 16px;
+}
+.project-card:hover {
+    border: 3px solid rgba(255, 255, 255, 0.29);
+}
+.project-card__stats {
+    display: flex;
+    margin-top: auto;
+    margin-bottom: 12px;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.project-card__stats span {
+    font-size: 12px;
+    color: grey;
+}
+.project-card__stats .issue-count {
+    font-size: 18px;
+    margin-right: 2px;
+    color: whitesmoke;
+}
+.project-main {
+    display: flex;
+    justify-content: space-between;
+}
+.project-header {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.project-card img {
+    --size: 80px;
+    width: var(--size);
+    height: var(--size);
+    object-fit: contain;
+    border-radius: 999px;
+}
