@@ -1,0 +1,30 @@
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 220px;
+    padding: 32px;
+
+    border: 1px dashed rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+
+    text-align: center;
+    color: #aaa;
+}
+
+.empty-state h3 {
+    margin: 0 0 8px;
+    color: #e5e5e5;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.empty-state p {
+    margin: 0;
+    max-width: 360px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #777;
+}
