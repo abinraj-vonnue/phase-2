@@ -11,3 +11,7 @@
     border-top-left-radius: 16px;
     border-top-right-radius: 16px;
 }
+.issue-section h2 {
+    display: inline-flex;
+    margin-right: 20px;
+}

@@ -9,3 +9,7 @@
 .project-section {
     min-height: calc(100vh - 64px);
 }
+.project-section h2 {
+    display: inline-flex;
+    margin-right: 20px;
+}
