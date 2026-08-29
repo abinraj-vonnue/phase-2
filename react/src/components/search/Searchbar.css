@@ -1,0 +1,18 @@
+.searchbar {
+    display: inline-flex;
+    padding: 6px 12px;
+    border-radius: 16px;
+    background-color: rgb(238, 234, 234);
+}
+
+.search-container {
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+    width: fit-content;
+}
+.search-icon {
+    position: absolute;
+    right: 12px;
+    color: gray;
+}
