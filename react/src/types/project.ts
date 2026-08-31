@@ -1,5 +1,3 @@
-export type ProjectStatus = "planning" | "active" | "completed" | "archived";
-
 export interface Project {
     id: string;
     name: string;
@@ -7,3 +5,11 @@ export interface Project {
     status: ProjectStatus;
     issueCount: number;
 }
+export const projectStatuses = [
+    "planning",
+    "active",
+    "completed",
+    "archived",
+] as const;
+
+export type ProjectStatus = (typeof projectStatuses)[number];

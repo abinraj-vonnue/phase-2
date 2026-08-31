@@ -1,0 +1,191 @@
+:root {
+    --body: #292a2b;
+    --borderForm: hsl(0, 0%, 10%);
+    --bgFormEls: hsl(0, 0%, 14%);
+    --bgFormElsFocus: hsl(0, 7%, 20%);
+    --white: #afafaf;
+}
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    place-content: center;
+    backdrop-filter: blur(2px);
+    overflow: hidden;
+    z-index: 99;
+}
+.issue-modal-container {
+    display: flex;
+    gap: 10px;
+    flex-direction: column;
+    width: 100%;
+    max-width: 600px;
+    min-height: 350px;
+    background-color: var(--body);
+    padding: 20px;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 999;
+    border-radius: 16px;
+    color: black;
+}
+.issue-modal-container h1 {
+    align-self: center;
+    color: white;
+}
+.issue-modal {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    gap: 20px;
+}
+.issue-modal input,
+.issue-modal select,
+.issue-modal textarea {
+    width: 100%;
+    height: 40px;
+    outline: none;
+    line-height: 1.5;
+    padding: 10px 10px;
+    border: 1px solid var(--borderForm);
+    border-radius: 12px;
+    color: var(--white);
+    background: var(--bgFormEls);
+
+    transition:
+        background-color 0.3s cubic-bezier(0.57, 0.21, 0.69, 1.25),
+        transform 0.3s cubic-bezier(0.57, 0.21, 0.69, 1.25);
+}
+.issue-modal textarea {
+    height: 80px;
+}
+
+.issue-modal label {
+    width: 100px;
+    color: #999;
+    pointer-events: none;
+    padding: 0 12px;
+    font-size: 16px;
+}
+.issue-modal .float {
+    position: absolute;
+    z-index: 2;
+    transform-origin: top left;
+    transform: translate(0, 6px) scale(1);
+    transition: all 0.2s ease-out;
+}
+.float-input:focus-within label.float {
+    transform: translate(10px, -16px) scale(0.75);
+}
+
+.issue-modal ::placeholder {
+    color: inherit;
+    opacity: 1;
+}
+.issue-modal input:focus,
+.issue-modal textarea {
+    transform: scale(1.02);
+}
+
+.input-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.float-input {
+    position: relative;
+}
+.form-buttons {
+    display: flex;
+    justify-content: flex-end;
+}
+#due-label {
+    white-space: nowrap;
+}
+
+.tag-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.tags-container {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 6px 10px;
+}
+.tags-container input {
+    min-width: 100px;
+    height: 28px;
+    padding: 0;
+    border: none;
+    outline: none;
+    background-color: transparent;
+    color: var(--white);
+}
+.tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background-color: var(--bgFormEls);
+    color: var(--white);
+    font-size: 13px;
+}
+.tag button {
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #999;
+    font-size: 16px;
+}
+.tag button:hover {
+    color: white;
+}
+.close-btn {
+    display: inline-flex;
+    align-self: flex-end;
+    justify-content: center;
+    width: max-content;
+    align-items: center;
+    border-radius: 12px;
+    padding: 6px 12px;
+    background-color: var(--bgFormEls);
+    color: var(--white);
+    font-weight: 800;
+    font-size: 24px;
+}
+
+.project-selector {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.project-options {
+    display: flex;
+    width: 100%;
+    flex-wrap: wrap;
+    flex-direction: row;
+    padding: 10px 0;
+    box-shadow: 0 8px 20px rgb(0 0 0 / 30%);
+    gap: 8px;
+}
+.project-name-button {
+    width: 100px;
+    border-radius: 6px;
+    background-color: rgb(68, 67, 67);
+    color: var(--white);
+    padding: 12px;
+}
+.project-name-button:hover {
+    border: 1px solid #eee4e4;
+}

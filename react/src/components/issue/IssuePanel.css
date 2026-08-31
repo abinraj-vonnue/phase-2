@@ -2,6 +2,11 @@
     display: flex;
     align-items: center;
     padding: 6px 16px;
+    gap: 16px;
+}
+.issue-panel .searchbar {
+    width: 400px;
+    padding-right: 10px;
 }
 .issue-panel .issue-state {
     display: flex;
@@ -20,4 +25,21 @@
 }
 .issue-state button:hover {
     background-color: rgba(255, 255, 255, 0.09);
+}
+.line {
+    display: inline-block;
+    height: 24px;
+    width: 1px;
+    background-color: #5e5d5d;
+}
+.filter-options {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+    gap: 10px;
+    margin-right: 16px;
+}
+.issue-panel select {
+    display: flex;
+    padding: 6px 12px;
 }

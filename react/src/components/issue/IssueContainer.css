@@ -15,3 +15,9 @@
     display: inline-flex;
     margin-right: 20px;
 }
+header.issue-head {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 0 20px;
+}

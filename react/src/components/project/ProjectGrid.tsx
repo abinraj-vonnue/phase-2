@@ -4,26 +4,46 @@ import { EmptyState } from "../ui/EmptyState";
 import { ProjectCard } from "./ProjectCard";
 import "./ProjectGrid.css";
 import { SearchBar } from "../search/Searchbar";
+import { ProjectFilter } from "./ProjectFilter";
 
 interface ProjectGridProps {
     projects: Project[];
+    onAddProject?: (project: Project) => void;
 }
 export function ProjectGrid({ projects }: ProjectGridProps) {
     const [query, setQuery] = useState("");
+    const [statusFilter, setStatusFilter] = useState<Project["status"][]>([]);
+
     const filteredProjects = projects.filter((project) => {
-        return `${project.name} ${project.description} ${project.status}`
-            .toLowerCase()
-            .includes(query.toLowerCase());
+        const searchableText = [
+            project.name,
+            project.description,
+            project.status,
+        ]
+            .join(" ")
+            .toLowerCase();
+
+        const matchesSearch = searchableText.includes(query.toLowerCase());
+        const matchesStatus =
+            statusFilter.length == 0 || statusFilter.includes(project.status);
+        return matchesSearch && matchesStatus;
     });
 
     return (
         <section className="project-section">
-            <h2>Projects</h2>
-            <SearchBar
-                query={query}
-                setQuery={setQuery}
-                placeholder="search projects......"
-            />
+            <div className="project-head">
+                <h2>Projects</h2>
+                <SearchBar
+                    query={query}
+                    setQuery={setQuery}
+                    placeholder="search projects......"
+                />
+                <ProjectFilter
+                    statusFilter={statusFilter}
+                    setStatusFilter={setStatusFilter}
+                />
+            </div>
+
             <div className="project-grid">
                 {filteredProjects.length > 0 ? (
                     filteredProjects.map((project) => (

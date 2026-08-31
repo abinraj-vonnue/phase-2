@@ -1,0 +1,25 @@
+.filter-button {
+    display: flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: 16px;
+    background-color: #333;
+    color: rgb(212, 208, 208);
+}
+.filter-button:hover {
+    background-color: #414040;
+}
+.on {
+    background-color: rgba(201, 233, 235, 0.6);
+}
+.on:hover {
+    background-color: rgba(201, 233, 235, 0.7);
+}
+.reset {
+    background-color: transparent;
+    color: rgba(201, 201, 235, 0.6);
+}
+.reset:hover {
+    color: aliceblue;
+    background-color: transparent;
+}

@@ -1,5 +1,10 @@
-export type IssuePriority = "low" | "medium" | "high" | "urgent";
+export const issueStates = ["open", "closed"] as const;
+export const issuePriority = ["low", "medium", "high", "urgent"] as const;
+export const tagTypes = ["status", "type", "component"] as const;
+export type TagType = (typeof tagTypes)[number];
 
+export type IssueState = (typeof issueStates)[number];
+export type IssuePriority = (typeof issuePriority)[number];
 export interface Issue {
     id: string;
     projectId: string;
@@ -9,18 +14,12 @@ export interface Issue {
     opened_on: Date;
     due_on: Date;
     closed_on?: Date;
-    state: "open" | "closed";
+    state: IssueState;
     priority: IssuePriority;
-    tags?: Tag[];
+    tags?: Tag[] | string[];
 }
 
-export type Tag =
-    | {
-          type: "status";
-          value: string;
-      }
-    | {
-          type: "type";
-          value: string;
-      }
-    | { type: "component"; value: string };
+export interface Tag {
+    type: TagType | string;
+    value: string;
+}

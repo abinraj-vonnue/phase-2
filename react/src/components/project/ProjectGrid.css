@@ -5,7 +5,17 @@
     grid-template-columns: repeat(3, max-content);
     justify-content: space-between;
 }
-
+.project-head {
+    display: flex;
+    align-items: center;
+    padding: 0 24px 12px;
+    justify-content: space-between;
+    border-bottom: 1px solid #333;
+    border-radius: 999px;
+}
+.project-head .search-container {
+    margin-left: auto;
+}
 .project-section {
     min-height: calc(100vh - 64px);
 }

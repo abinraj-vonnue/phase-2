@@ -1,0 +1,8 @@
+.addButton {
+    display: inline-flex;
+    width: fit-content;
+    padding: 8px;
+    border-radius: 10px;
+    background-color: #008000;
+    color: white;
+}
