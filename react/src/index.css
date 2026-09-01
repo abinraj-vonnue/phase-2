@@ -26,4 +26,20 @@ body {
 button,
 input {
     font: inherit;
+
+    -webkit-appearance: none;
+    appearance: none;
+}
+.selective-options {
+    display: flex;
+    justify-content: space-evenly;
+}
+.description {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+.description textarea {
+    display: flex;
+    width: 100%;
 }
