@@ -1,0 +1,94 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+
+enum Role{
+  USER
+  ADMIN
+}
+enum ProjectStatus{
+  planning
+  active
+  completed
+  archived
+}
+enum IssueState{
+  open
+  closed
+}
+enum IssuePriority{
+  low
+  medium
+  high
+  urgent
+}
+model User{
+  id String @id @default(uuid())
+  email String @unique
+  name String
+  username String @unique
+  passwordHash String
+  joinedAt DateTime @default(now())
+  role  Role @default(USER)
+
+  profile Profile?
+  projects Project[]
+  issues Issue[]
+
+}
+model Profile{
+  id String @id @default(uuid())
+  user User @relation(fields: [userId] ,references: [id],onDelete: Cascade)
+  bio String?
+  userId String @unique
+  avatar String?
+  location String?
+  phone String?
+  department String?
+
+  @@index([userId])
+}
+model Project{
+  id String @id @default(uuid()) 
+  name String 
+  description String
+  status ProjectStatus
+  userId String
+  
+  user User @relation(fields: [userId], references: [id],onDelete: Cascade)
+  issues Issue[]
+
+
+  @@index([userId])
+}
+model Issue{
+  id String @id @default(uuid())
+  projectId String
+  title String
+  description String?
+  createdById String
+  opened_on DateTime @default(now())
+  due_on DateTime
+  closed_on DateTime?
+  state IssueState @default(open)
+  priority IssuePriority
+  tags String[] @default([])
+
+  project Project @relation(fields: [projectId] , references: [id] ,onDelete: Cascade)
+  createdBy User @relation(fields: [createdById] , references: [id])
+
+  @@index([createdById])
+  @@index([projectId])
+  @@unique([projectId,title])
+}
