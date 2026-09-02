@@ -48,13 +48,13 @@ export const projects: Project[] = [
         name: "TaskForge",
         description: "Team task tracking and workflow automation platform.",
         status: "planning",
-        issueCount: 0,
+        issueCount: 2,
     },
     {
         id: "8",
         name: "AuthHub",
         description: "Centralized authentication and user management service.",
         status: "active",
-        issueCount: 5,
+        issueCount: 3,
     },
 ];
