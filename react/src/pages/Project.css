@@ -1,0 +1,69 @@
+.project {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.project .project-card {
+    display: flex;
+    width: 100%;
+    max-width: unset;
+    flex-direction: column;
+    min-height: 400px;
+    height: unset;
+    gap: 30px;
+}
+.project .project-main {
+    display: flex;
+    gap: 20px;
+    flex-direction: column-reverse;
+}
+.project img {
+    --size: 200px;
+    width: var(--size);
+    height: var(--size);
+}
+.project h1 {
+    align-self: flex-start;
+}
+.project .project-header {
+    gap: 20px;
+}
+.project .project-header h2::before {
+    content: "Name";
+}
+.project .project-header p::before {
+    content: "Description";
+}
+
+.project .extra {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.extra .project-link::before {
+    content: "Project Link";
+}
+.extra .total-issues::before {
+    content: "Total Issues";
+}
+.project .project-header h2::before,
+.project .project-header p::before,
+.extra p::before {
+    display: inline-flex;
+    width: 200px;
+    color: #333;
+    font-size: 22px;
+    font-weight: 800;
+}
+.related-issues {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.related-issues .issue-card {
+    width: 30%;
+    border-radius: 12px;
+}

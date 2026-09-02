@@ -1,0 +1,195 @@
+.login-page {
+    display: flex;
+    flex-direction: column;
+}
+.login-page-header {
+    width: 80%;
+    max-width: 1400px;
+    margin-inline: auto;
+    padding-top: 60px;
+}
+.login-page-header h2 {
+    margin: 0 0 12px;
+    font-size: 4.5rem;
+    line-height: 1.2;
+    font-weight: 700;
+    color: #f5f5f5;
+    letter-spacing: -0.5px;
+}
+
+.login-page-header p {
+    margin: 0;
+    font-size: 1.6rem;
+    line-height: 1.5;
+    color: #969696;
+}
+.top-container {
+    display: flex;
+    justify-content: space-around;
+    padding-left: 10%;
+    padding-top: 40px;
+    width: 80%;
+    margin-inline: auto;
+    gap: 4em;
+}
+.signup-head {
+    display: flex;
+    flex-direction: column;
+}
+
+.top-container h2 {
+    font-size: 3rem;
+}
+.signup-head p {
+    font-size: 1.4rem;
+    color: grey;
+}
+.signup-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    min-height: 400px;
+    gap: 2em;
+    min-width: 35%;
+}
+.login-container {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    flex-direction: column;
+    /* align-items: center; */
+}
+.gsignup {
+    display: flex;
+    padding: 2px 12px;
+    height: 48px;
+    border-radius: 12px;
+    justify-content: center;
+    gap: 12px;
+    align-items: center;
+    font-size: 1.2em;
+}
+.signupButton {
+    background-color: #0088ff;
+    color: white;
+}
+.login {
+    display: flex;
+    flex-direction: column;
+    padding: 20px 0;
+    gap: 30px;
+    width: 400px;
+    border-radius: 12px;
+}
+.login input {
+    border-radius: 12px;
+    height: 48px;
+    padding: 6px 12px;
+    margin-left: auto;
+    width: 100%;
+    background-color: transparent;
+    border: 1px solid #575353;
+}
+.input-section {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.login-btn {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    height: 48px;
+}
+.checkbox-section {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+.checkbox-section input {
+    border: 1px solid black;
+    display: block;
+    width: 20px;
+    height: 20px;
+    border-radius: 999px;
+    accent-color: green;
+}
+
+.save-check {
+    display: flex;
+    gap: 5px;
+}
+.checkbox-section a {
+    color: rgb(146, 144, 144);
+    text-decoration: underline;
+}
+
+.bar-divider {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    align-self: center;
+}
+.bar-top,
+.bar-bottom {
+    width: 3px;
+    border-radius: 3px;
+    height: 200px;
+    background-color: #575353;
+}
+.bar-divider span {
+    background-color: #333;
+    padding: 12px;
+    border-radius: 12px;
+    border: 2px solid #575353;
+}
+
+.horizontal {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+}
+.horizontal .bar-top,
+.horizontal .bar-bottom {
+    height: 1px;
+    width: 100%;
+    background-color: rgb(196, 192, 192);
+}
+.horizontal span {
+    padding: 0;
+    border: 0;
+    background-color: unset;
+}
+.signup-input {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 16px;
+}
+
+.signup-input input {
+    padding: 12px;
+    border-radius: 8px;
+    background-color: transparent;
+    border: 1px solid #575353;
+}
+
+.other-login-options {
+    display: flex;
+    flex-direction: column;
+    width: 400px;
+    gap: 10px;
+}
+.other-login-options button {
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 1px;
+    border-radius: 16px;
+    display: flex;
+}
