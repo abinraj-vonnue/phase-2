@@ -16,7 +16,7 @@ export interface Issue {
     closed_on?: Date;
     state: IssueState;
     priority: IssuePriority;
-    tags?: Tag[] | string[];
+    tags?: Tag[];
 }
 
 export interface Tag {

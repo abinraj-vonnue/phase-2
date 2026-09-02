@@ -4,6 +4,7 @@ import { AddButton } from "../ui/AddButton";
 import type { Dispatch, FormEvent, KeyboardEvent, SetStateAction } from "react";
 import type { Issue, IssuePriority } from "../../types/issue";
 import type { Project } from "../../types/project";
+import type { Tag } from "../../types/issue";
 
 interface IssueModalProps {
     isOpen: boolean;
@@ -80,6 +81,7 @@ export function IssueModal({
         }
         setErrors({});
         setDisabled(false);
+        const t = tags as unknown as Tag[];
         const newIssue: Issue = {
             id: crypto.randomUUID(),
             projectId,
@@ -90,7 +92,7 @@ export function IssueModal({
             due_on: new Date(due),
             state: "open",
             priority,
-            tags,
+            tags: t,
         };
 
         onAddIssue(newIssue);

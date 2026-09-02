@@ -46,3 +46,6 @@
     object-fit: contain;
     border-radius: 999px;
 }
+.extra {
+    display: none;
+}
