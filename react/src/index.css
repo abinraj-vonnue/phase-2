@@ -26,9 +26,6 @@ body {
 button,
 input {
     font: inherit;
-
-    -webkit-appearance: none;
-    appearance: none;
 }
 .selective-options {
     display: flex;
