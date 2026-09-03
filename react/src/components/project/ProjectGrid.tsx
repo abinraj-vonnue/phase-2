@@ -8,9 +8,10 @@ import { ProjectFilter } from "./ProjectFilter";
 
 interface ProjectGridProps {
     projects: Project[];
+    loading: boolean;
     onAddProject?: (project: Project) => void;
 }
-export function ProjectGrid({ projects }: ProjectGridProps) {
+export function ProjectGrid({ projects, loading }: ProjectGridProps) {
     const [query, setQuery] = useState("");
     const [statusFilter, setStatusFilter] = useState<Project["status"][]>([]);
 
@@ -28,6 +29,7 @@ export function ProjectGrid({ projects }: ProjectGridProps) {
             statusFilter.length == 0 || statusFilter.includes(project.status);
         return matchesSearch && matchesStatus;
     });
+    if (loading) return <p>Loading.....</p>;
 
     return (
         <section className="project-section">

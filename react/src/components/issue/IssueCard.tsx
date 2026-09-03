@@ -23,12 +23,9 @@ export function IssueCard({ issue }: IssueCardProps) {
                     <p>{issue.description}</p>
                 </div>
                 <div className={`issue-tags`}>
-                    {issue.tags?.map((tag) => (
-                        <Badge
-                            key={`${tag.type}-${tag.value}`}
-                            variant={tag.type}
-                        >
-                            {`${tag.type}: ${tag.value} `}
+                    {issue.tags?.map((tag, index) => (
+                        <Badge key={`tag-${index}`} variant={`${tag}`}>
+                            {`${tag} `}
                         </Badge>
                     ))}
                     <Badge key={issue.priority} variant={issue.priority}>
@@ -45,11 +42,14 @@ export function IssueCard({ issue }: IssueCardProps) {
                     </a>
                     <span className="openedOn">
                         {`opened on: ` +
-                            issue.opened_on.toLocaleDateString("en-IN", {
-                                day: "2-digit",
-                                month: "short",
-                                year: "numeric",
-                            })}
+                            new Date(issue.opened_on).toLocaleDateString(
+                                "en-IN",
+                                {
+                                    day: "2-digit",
+                                    month: "short",
+                                    year: "numeric",
+                                }
+                            )}
                     </span>
                 </div>
             </div>

@@ -32,11 +32,11 @@ export function Logo({ size = "1em" }: LogoProps) {
                     y1="19.5"
                     y2="0"
                 >
-                    <stop stop-color="#F0F"></stop>
-                    <stop offset=".17" stop-color="#E90CF9"></stop>
-                    <stop offset=".54" stop-color="#C023ED"></stop>
-                    <stop offset=".73" stop-color="#B02DE9"></stop>
-                    <stop offset="1" stop-color="#B02DE9"></stop>
+                    <stop stopColor="#F0F"></stop>
+                    <stop offset=".17" stopColor="#E90CF9"></stop>
+                    <stop offset=".54" stopColor="#C023ED"></stop>
+                    <stop offset=".73" stopColor="#B02DE9"></stop>
+                    <stop offset="1" stopColor="#B02DE9"></stop>
                 </linearGradient>
                 <linearGradient
                     gradientUnits="userSpaceOnUse"
@@ -46,10 +46,10 @@ export function Logo({ size = "1em" }: LogoProps) {
                     y1="24"
                     y2="0"
                 >
-                    <stop stop-color="#B02DE9"></stop>
-                    <stop offset=".02" stop-color="#B02DE9"></stop>
-                    <stop offset=".8" stop-color="#6D00CC"></stop>
-                    <stop offset="1" stop-color="#6D00CC"></stop>
+                    <stop stopColor="#B02DE9"></stop>
+                    <stop offset=".02" stopColor="#B02DE9"></stop>
+                    <stop offset=".8" stopColor="#6D00CC"></stop>
+                    <stop offset="1" stopColor="#6D00CC"></stop>
                 </linearGradient>
                 <linearGradient
                     gradientUnits="userSpaceOnUse"
@@ -59,15 +59,15 @@ export function Logo({ size = "1em" }: LogoProps) {
                     y1="24"
                     y2="0"
                 >
-                    <stop stop-color="#F0F"></stop>
-                    <stop offset=".02" stop-color="#F0F"></stop>
-                    <stop offset=".09" stop-color="#E90CF9"></stop>
-                    <stop offset=".23" stop-color="#C023ED"></stop>
-                    <stop offset=".3" stop-color="#B02DE9"></stop>
-                    <stop offset=".42" stop-color="#A42BE3"></stop>
-                    <stop offset=".63" stop-color="#8626D5"></stop>
-                    <stop offset=".85" stop-color="#6021C3"></stop>
-                    <stop offset="1" stop-color="#6021C3"></stop>
+                    <stop stopColor="#F0F"></stop>
+                    <stop offset=".02" stopColor="#F0F"></stop>
+                    <stop offset=".09" stopColor="#E90CF9"></stop>
+                    <stop offset=".23" stopColor="#C023ED"></stop>
+                    <stop offset=".3" stopColor="#B02DE9"></stop>
+                    <stop offset=".42" stopColor="#A42BE3"></stop>
+                    <stop offset=".63" stopColor="#8626D5"></stop>
+                    <stop offset=".85" stopColor="#6021C3"></stop>
+                    <stop offset="1" stopColor="#6021C3"></stop>
                 </linearGradient>
             </defs>
         </svg>

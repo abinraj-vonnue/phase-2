@@ -47,9 +47,15 @@ export function IssueContainer({
         .sort((a, b) => {
             switch (sortBy) {
                 case "due-asc":
-                    return a.due_on.getTime() - b.due_on.getTime();
+                    return (
+                        new Date(a.due_on).getTime() -
+                        new Date(a.due_on).getTime()
+                    );
                 case "due-desc":
-                    return b.due_on.getTime() - a.due_on.getTime();
+                    return (
+                        new Date(b.due_on).getTime() -
+                        new Date(a.due_on).getTime()
+                    );
                 case "title-asc":
                     return a.title.localeCompare(b.title);
                 case "title-desc":
