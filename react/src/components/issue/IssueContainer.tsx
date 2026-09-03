@@ -7,6 +7,8 @@ import { IssuePanel } from "./IssuePanel";
 import { AddButton } from "../ui/AddButton";
 import { IssueModal } from "./IssueModal";
 import type { Project } from "../../types/project";
+import { useDebounce } from "../../hooks/useDebounce";
+import { useDocumentTitle } from "../../hooks/useDocumentTitle";
 interface IssueContainerProps {
     issues: Issue[];
     projects: Project[];
@@ -18,12 +20,14 @@ export function IssueContainer({
     projects,
 }: IssueContainerProps) {
     const [query, setQuery] = useState("");
+    const debouncedQuery = useDebounce(query, 300);
     const [stateFilter, setStateFilter] = useState<Issue["state"][]>([]);
     const [priorityFilter, setPriorityFilter] = useState<Issue["priority"][]>(
         []
     );
     const [sortBy, setSortBy] = useState("due-asc");
     const [isOpen, setIsOpen] = useState(false);
+    useDocumentTitle("Issues | FlowBase");
 
     const filteredIssues = issues
         .filter((issue) => {
@@ -36,7 +40,9 @@ export function IssueContainer({
             ]
                 .join(" ")
                 .toLowerCase();
-            const matchesSearch = searchableText.includes(query.toLowerCase());
+            const matchesSearch = searchableText.includes(
+                debouncedQuery.toLowerCase()
+            );
             const matchesState =
                 stateFilter.length === 0 || stateFilter.includes(issue.state);
             const matchPriority =

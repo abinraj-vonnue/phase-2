@@ -1,5 +1,6 @@
 import { IssueContainer } from "../components/issue/IssueContainer";
 import { ProjectGrid } from "../components/project/ProjectGrid";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import type { Issue } from "../types/issue";
 import type { Project } from "../types/project";
 import "./Dashboard.css";
@@ -23,6 +24,7 @@ export function Dashboard({
     loading,
     error,
 }: DashboardProps) {
+    useDocumentTitle("Dashboard | FlowBase");
     if (error)
         return (
             <p className="error-msg">

@@ -1,8 +1,10 @@
 import { BarDivider } from "../components/ui/BarDivider";
 import { GithubIcon } from "../components/ui/GithubIcon";
 import { GoogleIcon } from "../components/ui/GoogleIcon";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import "./Login.css";
 export function Login() {
+    useDocumentTitle("Login | FlowBase");
     return (
         <section className="login-page">
             <header className="login-page-header">

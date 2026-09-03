@@ -5,6 +5,8 @@ import { ProjectCard } from "./ProjectCard";
 import "./ProjectGrid.css";
 import { SearchBar } from "../search/Searchbar";
 import { ProjectFilter } from "./ProjectFilter";
+import { useDebounce } from "../../hooks/useDebounce";
+import { useDocumentTitle } from "../../hooks/useDocumentTitle";
 
 interface ProjectGridProps {
     projects: Project[];
@@ -13,8 +15,9 @@ interface ProjectGridProps {
 }
 export function ProjectGrid({ projects, loading }: ProjectGridProps) {
     const [query, setQuery] = useState("");
+    const debouncedQuery = useDebounce(query, 300);
     const [statusFilter, setStatusFilter] = useState<Project["status"][]>([]);
-
+    useDocumentTitle("Projects | FlowBase");
     const filteredProjects = projects.filter((project) => {
         const searchableText = [
             project.name,
@@ -24,7 +27,9 @@ export function ProjectGrid({ projects, loading }: ProjectGridProps) {
             .join(" ")
             .toLowerCase();
 
-        const matchesSearch = searchableText.includes(query.toLowerCase());
+        const matchesSearch = searchableText.includes(
+            debouncedQuery.toLowerCase()
+        );
         const matchesStatus =
             statusFilter.length == 0 || statusFilter.includes(project.status);
         return matchesSearch && matchesStatus;

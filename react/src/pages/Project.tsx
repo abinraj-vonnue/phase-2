@@ -5,12 +5,14 @@ import { EmptyState } from "../components/ui/EmptyState";
 import "./Project.css";
 import type { Issue } from "../types/issue";
 import { IssueCard } from "../components/issue/IssueCard";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
 interface ProjectPageProps {
     projects: Project[];
     issues: Issue[];
 }
 
 export function ProjectPage({ projects, issues }: ProjectPageProps) {
+    useDocumentTitle("Projects  | FlowBase");
     const { projectId } = useParams();
     const project = projects.find((p) => p.id === projectId);
     const relatedIssues: Issue[] = issues.filter(

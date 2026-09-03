@@ -1,76 +1,37 @@
-import { useCallback, useEffect, useState } from "react";
+import { useState } from "react";
 import "./App.css";
 import { IssueContainer } from "./components/issue/IssueContainer";
 import { AppShell } from "./components/layout/AppShell";
 import { ProjectGrid } from "./components/project/ProjectGrid";
 import { profile as initialProfile } from "./data/profile";
-import type { Issue } from "./types/issue";
-import type { Project } from "./types/project";
 import { Routes, Route } from "react-router";
 import { Dashboard } from "./pages/Dashboard";
 import { ProjectPage } from "./pages/Project";
-import type { Profile } from "./types/profile";
 import { Profile as ProfilePage } from "./pages/Profile";
 import { Login } from "./pages/Login";
 import { Header } from "./components/layout/Header";
+import { useProjects } from "./hooks/useProjects";
+import { useIssues } from "./hooks/useIssues";
+import type { Profile } from "./types/profile";
 
-interface ProjectResponse {
-    data: Project[];
-}
 function App() {
-    const [issues, setIssues] = useState<Issue[]>([]);
-    const [projects, setProjects] = useState<Project[]>([]);
-    const [profile, setProfile] = useState<Profile>(initialProfile);
-    const [isLoading, setIsLoading] = useState<boolean>(true);
-    const [error, setError] = useState("");
-    const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
-    const fetchProjects = useCallback(async () => {
-        try {
-            setIsLoading(true);
-            setError("");
-            const response = await fetch(`${BACKEND_URL}/api/projects`, {});
-            const { data } = (await response.json()) as ProjectResponse;
-            setProjects(data);
-        } catch (e) {
-            if (e instanceof Error) setError(e.message);
-        } finally {
-            setIsLoading(false);
-        }
-    }, [BACKEND_URL]);
-    const fetchIssues = useCallback(async () => {
-        try {
-            setIsLoading(true);
-            setError("");
-            const response = await fetch(`${BACKEND_URL}/api/issues`);
-            const { data } = await response.json();
-            setIssues(data);
-        } catch (e) {
-            if (e instanceof Error) setError(e.message);
-        } finally {
-            setIsLoading(false);
-        }
-    }, [BACKEND_URL]);
-    useEffect(() => {
-        const loadData = async () => {
-            try {
-                setIsLoading(true);
-                setError("");
-                await Promise.all([fetchProjects(), fetchIssues()]);
-            } catch (e) {
-                if (e instanceof Error) setError(e.message);
-            } finally {
-                setIsLoading(false);
-            }
-        };
-        loadData();
-    }, [fetchIssues, fetchProjects]);
+    const {
+        projects,
+        loading: projectsLoading,
+        error: projectsError,
+        refetch: fetchProjects,
+    } = useProjects();
+    const {
+        issues,
+        loading: issuesLoading,
+        error: issuesError,
+        refetch: fetchIssues,
+        addIssue,
+    } = useIssues();
+    const loading = projectsLoading || issuesLoading;
+    const error = projectsError || issuesError;
 
-    // void setProjects;
-    void setProfile;
-
-    function handleAddIssue(issue: Issue) {
-        setIssues((current) => [...current, issue]);
-    }
+    const [profile] = useState<Profile>(initialProfile);
 
     return (
         <Routes>
@@ -79,11 +40,11 @@ function App() {
                     path="/"
                     element={
                         <Dashboard
-                            loading={isLoading}
+                            loading={loading}
                             projects={projects}
                             issues={issues}
                             error={error}
-                            onAddIssue={handleAddIssue}
+                            onAddIssue={addIssue}
                             fetchProject={fetchProjects}
                             fetchIssues={fetchIssues}
                         />
@@ -94,7 +55,7 @@ function App() {
                         index
                         element={
                             <ProjectGrid
-                                loading={isLoading}
+                                loading={projectsLoading}
                                 projects={projects}
                             />
                         }
@@ -112,7 +73,7 @@ function App() {
                         <IssueContainer
                             projects={projects}
                             issues={issues}
-                            onAddIssue={handleAddIssue}
+                            onAddIssue={addIssue}
                         />
                     }
                 />
