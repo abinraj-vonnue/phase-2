@@ -1,3 +1,5 @@
 import "dotenv/config";
-import { env } from "prisma/config";
-console.log(`server runnning on ${env("PORT")}`);
+import app from "./app";
+app.listen(process.env.PORT, () => {
+    console.log(`server runnning on  port ${process.env.PORT}`);
+});

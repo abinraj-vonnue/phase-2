@@ -24,7 +24,7 @@ enum ProjectStatus{
   archived
 }
 enum IssueState{
-  open
+  open 
   closed
 }
 enum IssuePriority{
