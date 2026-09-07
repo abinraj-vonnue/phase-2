@@ -11,5 +11,14 @@ export class ProjectRepo {
         const projects = await prisma.project.findMany({ where });
         return projects;
     }
+    async listWithUser(username: string) {
+        const projects = await prisma.project.findMany({
+            where: {
+                user: {
+                    username: username,
+                },
+            },
+        });
+    }
 }
 const repo = new ProjectRepo();

@@ -10,6 +10,11 @@ export class ProjectController {
         const projects = await projectService.getProjects(projectQuery);
         res.status(200).json({ data: projects });
     }
+    async getUsersProjects(req: Request, res: Response) {
+        const username = req.params.username.toString();
+        const projects = await projectService.getUsersProjects(username);
+        res.status(200).json({ data: projects });
+    }
 }
 
 export const projectController = new ProjectController();

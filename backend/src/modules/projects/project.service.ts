@@ -7,4 +7,7 @@ export class ProjectService {
     async getProjects(input: ListProjectQuery) {
         return projectRepo.list(input);
     }
+    async getUsersProjects(username: string) {
+        return projectRepo.listWithUser(username);
+    }
 }
