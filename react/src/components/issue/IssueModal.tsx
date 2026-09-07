@@ -2,22 +2,21 @@ import { useState } from "react";
 import "./IssueModal.css";
 import { AddButton } from "../ui/AddButton";
 import type { Dispatch, FormEvent, KeyboardEvent, SetStateAction } from "react";
-import type { Issue, IssuePriority } from "../../types/issue";
+import type { CreateIssueInput, IssuePriority } from "../../types/issue";
 import type { Project } from "../../types/project";
-import type { Tag } from "../../types/issue";
 
 interface IssueModalProps {
     isOpen: boolean;
     setIsOpen: Dispatch<SetStateAction<boolean>>;
-    onAddIssue: (issue: Issue) => void;
     projects: Project[];
+    onCreateIssue: (issue: CreateIssueInput) => void;
 }
 
 export function IssueModal({
     setIsOpen,
     isOpen,
-    onAddIssue,
     projects,
+    onCreateIssue,
 }: IssueModalProps) {
     const [tags, setTags] = useState<string[]>([]);
     const [tagInput, setTagInput] = useState("");
@@ -81,21 +80,19 @@ export function IssueModal({
         }
         setErrors({});
         setDisabled(false);
-        const t = tags as unknown as Tag[];
-        const newIssue: Issue = {
-            id: crypto.randomUUID(),
+
+        const newIssue: CreateIssueInput = {
             projectId,
             title,
             description,
-            issuer: "current-user",
-            opened_on: new Date(),
+
             due_on: new Date(due),
             state: "open",
             priority,
-            tags: t,
+            tags,
         };
+        onCreateIssue(newIssue);
 
-        onAddIssue(newIssue);
         setIsOpen(false);
     }
     const tomorrow = new Date();

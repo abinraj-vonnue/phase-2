@@ -1,7 +1,7 @@
 import { IssueContainer } from "../components/issue/IssueContainer";
 import { ProjectGrid } from "../components/project/ProjectGrid";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
-import type { Issue } from "../types/issue";
+import type { CreateIssueInput, Issue } from "../types/issue";
 import type { Project } from "../types/project";
 import "./Dashboard.css";
 interface DashboardProps {
@@ -12,13 +12,13 @@ interface DashboardProps {
     fetchProject: () => void;
     fetchIssues: () => void;
 
-    onAddIssue: (issue: Issue) => void;
+    onCreateIssue: (issue: CreateIssueInput) => void;
 }
 
 export function Dashboard({
     projects,
     issues,
-    onAddIssue,
+    onCreateIssue,
     fetchProject,
     fetchIssues,
     loading,
@@ -43,11 +43,15 @@ export function Dashboard({
     if (loading) return <p>Loading.....</p>;
     return (
         <>
-            <ProjectGrid loading={loading} projects={projects} />
+            <ProjectGrid
+                loading={loading}
+                projects={projects}
+                issues={issues}
+            />
             <IssueContainer
                 issues={issues}
                 projects={projects}
-                onAddIssue={onAddIssue}
+                onCreateIssue={onCreateIssue}
             />
         </>
     );

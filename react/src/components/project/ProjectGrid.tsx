@@ -7,17 +7,20 @@ import { SearchBar } from "../search/Searchbar";
 import { ProjectFilter } from "./ProjectFilter";
 import { useDebounce } from "../../hooks/useDebounce";
 import { useDocumentTitle } from "../../hooks/useDocumentTitle";
+import type { Issue } from "../../types/issue";
 
 interface ProjectGridProps {
     projects: Project[];
+    issues: Issue[];
     loading: boolean;
     onAddProject?: (project: Project) => void;
 }
-export function ProjectGrid({ projects, loading }: ProjectGridProps) {
+export function ProjectGrid({ projects, loading, issues }: ProjectGridProps) {
     const [query, setQuery] = useState("");
     const debouncedQuery = useDebounce(query, 300);
     const [statusFilter, setStatusFilter] = useState<Project["status"][]>([]);
     useDocumentTitle("Projects | FlowBase");
+
     const filteredProjects = projects.filter((project) => {
         const searchableText = [
             project.name,
@@ -53,9 +56,18 @@ export function ProjectGrid({ projects, loading }: ProjectGridProps) {
 
             <div className="project-grid">
                 {filteredProjects.length > 0 ? (
-                    filteredProjects.map((project) => (
-                        <ProjectCard key={project.id} project={project} />
-                    ))
+                    filteredProjects.map((project) => {
+                        const issueCount = issues.filter(
+                            (issue) => issue.projectId === project.id
+                        ).length;
+                        return (
+                            <ProjectCard
+                                key={project.id}
+                                project={project}
+                                issueCount={issueCount}
+                            />
+                        );
+                    })
                 ) : (
                     <EmptyState title="No projects found" />
                 )}

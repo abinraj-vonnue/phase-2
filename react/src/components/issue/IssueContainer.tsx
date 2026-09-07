@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { Issue } from "../../types/issue";
+import type { CreateIssueInput, Issue } from "../../types/issue";
 import { EmptyState } from "../ui/EmptyState";
 import { IssueCard } from "./IssueCard";
 import "./IssueContainer.css";
@@ -12,12 +12,12 @@ import { useDocumentTitle } from "../../hooks/useDocumentTitle";
 interface IssueContainerProps {
     issues: Issue[];
     projects: Project[];
-    onAddIssue: (issue: Issue) => void;
+    onCreateIssue: (issue: CreateIssueInput) => void;
 }
 export function IssueContainer({
     issues,
-    onAddIssue,
     projects,
+    onCreateIssue,
 }: IssueContainerProps) {
     const [query, setQuery] = useState("");
     const debouncedQuery = useDebounce(query, 300);
@@ -82,9 +82,9 @@ export function IssueContainer({
             </header>
             <IssueModal
                 isOpen={isOpen}
-                onAddIssue={onAddIssue}
                 setIsOpen={setIsOpen}
                 projects={projects}
+                onCreateIssue={onCreateIssue}
             />
 
             <div className="issue-container">

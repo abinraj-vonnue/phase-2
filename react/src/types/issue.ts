@@ -16,10 +16,25 @@ export interface Issue {
     closed_on?: Date;
     state: IssueState;
     priority: IssuePriority;
-    tags?: Tag[];
+    tags?: string[];
 }
 
 export interface Tag {
     type: TagType | string;
     value: string;
+}
+
+export interface CreateIssueInput {
+    // createdBy: string;
+    projectId: string;
+    title: string;
+    description: string;
+    due_on: Date;
+    state: IssueState;
+    priority: IssuePriority;
+    tags: string[];
+}
+
+export interface CreatedIssue {
+    data: Issue;
 }

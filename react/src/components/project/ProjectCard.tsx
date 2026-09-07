@@ -5,10 +5,11 @@ import "./ProjectCard.css";
 
 interface ProjectCardProps {
     project: Project;
+    issueCount: number;
 }
 
 let i = 0;
-export function ProjectCard({ project }: ProjectCardProps) {
+export function ProjectCard({ project, issueCount }: ProjectCardProps) {
     const navigate = useNavigate();
     const handleClick = (id: string) => {
         navigate(`/projects/${id}`);
@@ -37,8 +38,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
             <div className="project-card__stats">
                 <Badge variant={project.status}>{project.status}</Badge>
                 <span>
-                    <span className="issue-count">{project.issueCount}</span>{" "}
-                    issues
+                    <span className="issue-count">{issueCount}</span> issues
                 </span>
             </div>
         </article>

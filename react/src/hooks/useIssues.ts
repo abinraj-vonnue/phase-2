@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import type { Issue } from "../types/issue";
+import type { CreateIssueInput, Issue, CreatedIssue } from "../types/issue";
 
 export function useIssues() {
     const [issues, setIssues] = useState<Issue[]>([]);
@@ -30,6 +30,31 @@ export function useIssues() {
         },
         [BACKEND_URL]
     );
+
+    const createIssue = async (issue: CreateIssueInput) => {
+        try {
+            const token = localStorage.getItem("token");
+            const response = await fetch(`${BACKEND_URL}/api/issues`, {
+                method: "POST",
+                headers: {
+                    "content-Type": "application/json",
+                    Authorization: `Bearer ${token}`,
+                },
+                body: JSON.stringify(issue),
+            });
+            if (!response.ok) throw new Error("failed to create issue");
+
+            const { data }: CreatedIssue = await response.json();
+            addIssue(data);
+            return data;
+        } catch (e) {
+            if (e instanceof Error) {
+                setError(e.message);
+            }
+            throw e;
+        }
+    };
+
     useEffect(() => {
         const controller = new AbortController();
         (async () => {
@@ -49,5 +74,6 @@ export function useIssues() {
         error,
         refetch: fetchIssues,
         addIssue,
+        createIssue,
     };
 }

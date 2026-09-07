@@ -1,7 +1,6 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
-
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
 :root {
-    font-family: "Inter", system-ui, sans-serif;
+    font-family: "Inter", sans-serif;
     color: #eeeeee;
     background: #080808;
     font-synthesis: none;
@@ -16,6 +15,7 @@
     text-decoration: none;
     scrollbar-width: thin;
     scrollbar-color: #333 transparent;
+    /* font: inherit; */
 }
 
 body {
@@ -25,7 +25,7 @@ body {
 }
 button,
 input {
-    font: inherit;
+    font-family: inherit;
 }
 .selective-options {
     display: flex;
