@@ -13,6 +13,7 @@ import { Header } from "./components/layout/Header";
 import { useProjects } from "./hooks/useProjects";
 import { useIssues } from "./hooks/useIssues";
 import type { Profile } from "./types/profile";
+import { ProtectedRoute } from "./components/auth/ProtectedRoute";
 
 function App() {
     const {
@@ -26,7 +27,7 @@ function App() {
         loading: issuesLoading,
         error: issuesError,
         refetch: fetchIssues,
-        addIssue,
+        createIssue,
     } = useIssues();
     const loading = projectsLoading || issuesLoading;
     const error = projectsError || issuesError;
@@ -35,53 +36,6 @@ function App() {
 
     return (
         <Routes>
-            <Route element={<AppShell />}>
-                <Route
-                    path="/"
-                    element={
-                        <Dashboard
-                            loading={loading}
-                            projects={projects}
-                            issues={issues}
-                            error={error}
-                            onAddIssue={addIssue}
-                            fetchProject={fetchProjects}
-                            fetchIssues={fetchIssues}
-                        />
-                    }
-                />
-                <Route path="/projects">
-                    <Route
-                        index
-                        element={
-                            <ProjectGrid
-                                loading={projectsLoading}
-                                projects={projects}
-                            />
-                        }
-                    />
-                    <Route
-                        path=":projectId"
-                        element={
-                            <ProjectPage issues={issues} projects={projects} />
-                        }
-                    />
-                </Route>
-                <Route
-                    path="/issues"
-                    element={
-                        <IssueContainer
-                            projects={projects}
-                            issues={issues}
-                            onAddIssue={addIssue}
-                        />
-                    }
-                />
-                <Route
-                    path="/profile"
-                    element={<ProfilePage profile={profile} />}
-                />
-            </Route>
             <Route
                 path="/login"
                 element={
@@ -91,6 +45,59 @@ function App() {
                     </div>
                 }
             />
+            <Route element={<ProtectedRoute />}>
+                <Route element={<AppShell />}>
+                    <Route
+                        path="/"
+                        element={
+                            <Dashboard
+                                loading={loading}
+                                projects={projects}
+                                issues={issues}
+                                error={error}
+                                fetchProject={fetchProjects}
+                                fetchIssues={fetchIssues}
+                                onCreateIssue={createIssue}
+                            />
+                        }
+                    />
+                    <Route path="/projects">
+                        <Route
+                            index
+                            element={
+                                <ProjectGrid
+                                    loading={projectsLoading}
+                                    projects={projects}
+                                    issues={issues}
+                                />
+                            }
+                        />
+                        <Route
+                            path=":projectId"
+                            element={
+                                <ProjectPage
+                                    issues={issues}
+                                    projects={projects}
+                                />
+                            }
+                        />
+                    </Route>
+                    <Route
+                        path="/issues"
+                        element={
+                            <IssueContainer
+                                projects={projects}
+                                issues={issues}
+                                onCreateIssue={createIssue}
+                            />
+                        }
+                    />
+                    <Route
+                        path="/profile"
+                        element={<ProfilePage profile={profile} />}
+                    />
+                </Route>
+            </Route>
         </Routes>
     );
 }

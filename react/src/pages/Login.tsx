@@ -1,9 +1,42 @@
+import { useNavigate } from "react-router";
 import { BarDivider } from "../components/ui/BarDivider";
 import { GithubIcon } from "../components/ui/GithubIcon";
 import { GoogleIcon } from "../components/ui/GoogleIcon";
+import { useAuth } from "../context/useAuth";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import "./Login.css";
+import { useState, type FormEvent } from "react";
 export function Login() {
+    const { login } = useAuth();
+    const navigate = useNavigate();
+
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+
+    async function handleSubmit(e: FormEvent) {
+        e.preventDefault();
+        try {
+            const response = await fetch(
+                `${import.meta.env.VITE_BACKEND_URL}/api/auth/login`,
+                {
+                    method: "post",
+                    headers: { "content-type": "application/json" },
+                    body: JSON.stringify({
+                        email,
+                        password,
+                    }),
+                }
+            );
+            if (!response.ok) throw new Error("Login failed");
+            const { data } = await response.json();
+            const token = data.token;
+            login(token);
+            navigate("/");
+        } catch (e) {
+            console.log(e);
+        }
+    }
+
     useDocumentTitle("Login | FlowBase");
     return (
         <section className="login-page">
@@ -35,11 +68,13 @@ export function Login() {
                 <BarDivider orientation="vertical" />
                 <div className="login-container">
                     <h2>Login</h2>
-                    <form className="login">
+                    <form className="login" onSubmit={handleSubmit}>
                         <div className="input-section">
-                            <label htmlFor="username">User Name</label>
+                            <label htmlFor="username">Email</label>
                             <input
-                                type="text"
+                                type="email"
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
                                 id="username"
                                 className="username-input"
                                 name="username"
@@ -49,6 +84,8 @@ export function Login() {
                             <label htmlFor="password">Password</label>
                             <input
                                 type="password"
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
                                 id="password"
                                 name="password"
                             />
@@ -64,7 +101,9 @@ export function Login() {
                             </div>
                             <a href="">forgot password?</a>
                         </div>
-                        <button className="login-btn addButton">Login</button>
+                        <button className="login-btn addButton" type="submit">
+                            Login
+                        </button>
                         <BarDivider orientation="horizontal" />
                     </form>
                     <div className="other-login-options">

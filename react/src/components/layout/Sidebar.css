@@ -7,6 +7,7 @@
     position: sticky;
     top: 64px;
     height: calc(100vh - 64px);
+    justify-content: space-between;
 }
 
 .sidebar__nav ul {
@@ -33,4 +34,14 @@
 }
 a.active {
     color: #fff;
+}
+
+.logout {
+    display: flex;
+    width: 60%;
+    border-radius: 6px;
+    padding: 6px 12px;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
 }

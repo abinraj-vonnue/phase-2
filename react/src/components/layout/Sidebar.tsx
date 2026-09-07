@@ -5,8 +5,12 @@ import {
     type LucideIcon,
     CircleAlert,
     UserRound,
+    LogOut,
+    UserShield,
 } from "lucide-react";
 import "./Sidebar.css";
+import { useAuth } from "../../context/useAuth";
+
 type NavItems = {
     item: string;
     to: string;
@@ -35,6 +39,7 @@ const navItems: NavItems[] = [
     },
 ];
 export function Sidebar() {
+    const { isAuthenticated, logout, user } = useAuth();
     return (
         <aside className="sidebar" aria-label="Main Navigation">
             <nav className="sidebar__nav">
@@ -50,8 +55,20 @@ export function Sidebar() {
                             <span>{item}</span>
                         </NavLink>
                     ))}
+                    {user?.role == "ADMIN" && (
+                        <NavLink className="sidebar__link" to={"/admin"} end>
+                            <UserShield size={20} />
+                            <span>Admin</span>
+                        </NavLink>
+                    )}
                 </ul>
             </nav>
+            {isAuthenticated && (
+                <button onClick={logout} className="logout">
+                    <LogOut size={18} />
+                    Logout
+                </button>
+            )}
         </aside>
     );
 }

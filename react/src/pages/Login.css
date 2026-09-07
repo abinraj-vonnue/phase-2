@@ -2,6 +2,9 @@
     display: flex;
     flex-direction: column;
 }
+.login-page input {
+    color: white;
+}
 .login-page-header {
     width: 80%;
     max-width: 1400px;
