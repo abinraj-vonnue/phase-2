@@ -13,7 +13,6 @@ export function AuthProvider({ children }: AuthProviderProps) {
     const [user, setUser] = useState(null);
     const login = (token: string) => {
         localStorage.setItem("token", token);
-        console.log(localStorage.getItem("token"));
         setToken(token);
         setIsAuthenticated(true);
     };

@@ -17,6 +17,7 @@ export function ProjectFilter({
             <button
                 onClick={() => setStatusFilter([])}
                 className="filter-button reset "
+                aria-label="Reset filters"
             >
                 <RotateCcw />
             </button>

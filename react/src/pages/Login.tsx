@@ -12,6 +12,7 @@ export function Login() {
 
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+    const [error, setError] = useState("");
 
     async function handleSubmit(e: FormEvent) {
         e.preventDefault();
@@ -33,7 +34,8 @@ export function Login() {
             login(token);
             navigate("/");
         } catch (e) {
-            console.log(e);
+            console.error(e);
+            setError("Invalid email or password");
         }
     }
 
@@ -101,6 +103,7 @@ export function Login() {
                             </div>
                             <a href="">forgot password?</a>
                         </div>
+                        {error && <p role="alert">{error}</p>}
                         <button className="login-btn addButton" type="submit">
                             Login
                         </button>

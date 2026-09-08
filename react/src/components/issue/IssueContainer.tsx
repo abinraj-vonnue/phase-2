@@ -55,7 +55,7 @@ export function IssueContainer({
                 case "due-asc":
                     return (
                         new Date(a.due_on).getTime() -
-                        new Date(a.due_on).getTime()
+                        new Date(b.due_on).getTime()
                     );
                 case "due-desc":
                     return (

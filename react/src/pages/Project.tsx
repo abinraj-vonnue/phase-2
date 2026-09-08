@@ -24,7 +24,10 @@ export function ProjectPage({ projects, issues }: ProjectPageProps) {
             {project !== undefined ? (
                 <>
                     <h1>Project</h1>
-                    <ProjectCard project={project} />
+                    <ProjectCard
+                        issueCount={relatedIssues.length}
+                        project={project}
+                    />
                     <h2>Related Issues</h2>
                     <div className="related-issues">
                         {relatedIssues.map((i) => (
